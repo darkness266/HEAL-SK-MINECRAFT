@@ -1,0 +1,42 @@
+heal.sk
+@@ -0,0 +1,40 @@
+# === DARKNESSMC LİFESAVER (SAVAŞ İÇİN KRİTİK HEAL) ===
+
+command /heal:
+    trigger:
+        # Hak kontrolü
+        if {heal.hak.%player%} is not set:
+            set {heal.hak.%player%} to 1
+        
+        # Savaşta kullanılabilir ama günlük sadece 1 hak
+        if {heal.hak.%player%} > 0:
+            heal player
+            feed player
+            
+            # Hakkı düşür
+            set {heal.hak.%player%} to 0
+            
+            # Görsel efekt (Kurtarıldığını hissettirsin)
+            play sound "entity.wither.spawn" at player with volume 1
+            
+            send "&c&lDarkGuard &8| &4&lKritik heal kullanıldı! &7Günlük hakkın tükendi." to player
+        else:
+            send "&c&lDarkGuard &8| &7Günlük sadece 1 adet kritik heal hakkın var! &7Yarın tekrar dene." to player
+
+# Günlük sıfırlama
+every 24 hours:
+    delete {heal.hak::*}
+    broadcast "&d&lDarkGuard &8| &7Günlük kritik heal hakları herkes için yenilendi!"
+
+# Bilgi
+command /healbilgi:
+    trigger:
+        if {heal.hak.%player%} is not set:
+            set {heal.hak.%player%} to 1
+        send "&d&lDarkGuard &8| &7Bugün kullanabileceğin &f%{heal.hak.%player%}% &7adet kritik heal hakkın var." to player
+        # Bilgi
+command /healinfo:
+    trigger:
+        if {heal.hak.%player%} is not set:
+            set {heal.hak.%player%} to 1
+        send "&d&lDarkGuard &8| &7Bugün kullanabileceğin &f%{heal.hak.%player%}% &7adet kritik heal hakkın var." to player No newline at end of file
